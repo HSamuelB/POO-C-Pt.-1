@@ -1,25 +1,45 @@
-﻿var perro = new Perro("Rex", "Labrador");
+﻿var auto = new Auto("ABC123", 4);
+var moto = new Moto("XYZ987");
 
-Console.WriteLine(perro.Nombre);
-Console.WriteLine(perro.Raza);
-class Animal
+Console.WriteLine(auto.Detalle());
+Console.WriteLine(moto.Detalle());
+class Vehiculo
 {
-    public string Nombre { get; }
-
-    public Animal(string nombre)
+    protected string Placa;
+    public Vehiculo(string placa)
     {
-        Nombre = nombre;
-        Console.WriteLine("Constructor Animal");
+        Placa = placa;
+    }
+
+    public string Describir()
+    {
+        return $"Vehículo {Placa}";
     }
 }
 
-class Perro : Animal
+class Auto : Vehiculo
 {
-    public string Raza { get; }
-
-    public Perro(string nombre, string raza) : base(nombre)
+    private int Puertas;
+    public Auto (string placa, int puertas) : base(placa)
     {
-        Raza = raza;    
-        Console.WriteLine("Constructor Perro");
+        Puertas = puertas;
+    }
+
+    public string Detalle()
+    {
+        return $"{Describir()} con {Puertas} puertas";
     }
 }
+
+class Moto : Vehiculo
+{
+    public Moto(string placa) : base(placa)
+    {
+        
+    }
+    public string Detalle()
+    {
+        return $"{Describir()} de dos ruedas";
+    }
+}
+
